@@ -3,8 +3,10 @@ import axios from 'axios'
 export const TOKEN_KEY = 'rai_token'
 export const USER_KEY = 'rai_user'
 
+const rawApiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '')
+
 const http = axios.create({
-  baseURL: '/api',
+  baseURL: rawApiBaseUrl || '/api',
   headers: { Accept: 'application/json' },
   timeout: 30000,
 })
