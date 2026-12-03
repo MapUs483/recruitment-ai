@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: recruitment_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: recruitment_ai
+      POSTGRES_USER: rai_user
+      POSTGRES_PASSWORD: rai_password_secure
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - recruitment_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: recruitment_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - recruitment_network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  recruitment_network:
+    driver: bridge
