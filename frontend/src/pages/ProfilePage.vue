@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import { deleteAvatarApi, getProfileApi, updateProfileApi, uploadAvatarApi } from '../api/endpoints'
+import { resolveApiAssetUrl } from '../api/http'
 import { useAuthStore } from '../stores/auth'
 import { parseApiError } from '../utils/errors'
 import { ROLE_LABEL } from '../utils/display'
@@ -16,6 +17,7 @@ const avatarError = ref(false)
 const avatarInputRef = ref(null)
 const email = ref('')
 const avatarUrl = ref(null)
+const resolvedAvatarUrl = computed(() => resolveApiAssetUrl(avatarUrl.value))
 const company = ref(null)
 const approved = ref(null)
 const form = reactive({ name: '', phone: '', address: '' })
@@ -143,8 +145,8 @@ async function submit() {
             <div class="profile-avatar-wrapper">
               <div class="profile-avatar-circle">
                 <img
-                  v-if="avatarUrl && !avatarError"
-                  :src="avatarUrl"
+                  v-if="resolvedAvatarUrl && !avatarError"
+                  :src="resolvedAvatarUrl"
                   :alt="form.name || 'Ảnh đại diện'"
                   style="width: 100%; height: 100%; object-fit: cover; display: block;"
                   @error="avatarError = true"

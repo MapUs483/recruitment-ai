@@ -5,6 +5,22 @@ export const USER_KEY = 'rai_user'
 
 const rawApiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '')
 
+/**
+ * Chuyển đổi đường dẫn tài nguyên tương đối `/api/...` (vd. avatar) sang URL tuyệt đối
+ * khi frontend deploy tách domain khỏi backend qua `VITE_API_BASE_URL`.
+ */
+export function resolveApiAssetUrl(url) {
+  if (!url) return null
+  if (/^https?:\/\//i.test(url) || url.startsWith('blob:') || url.startsWith('data:')) {
+    return url
+  }
+  if (!rawApiBaseUrl || rawApiBaseUrl === '/api' || !/^https?:\/\//i.test(rawApiBaseUrl)) {
+    return url
+  }
+  const origin = new URL(rawApiBaseUrl).origin
+  return url.startsWith('/') ? `${origin}${url}` : `${origin}/${url}`
+}
+
 const http = axios.create({
   baseURL: rawApiBaseUrl || '/api',
   headers: { Accept: 'application/json' },

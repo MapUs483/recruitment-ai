@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { resolveApiAssetUrl } from '../api/http'
 import { useAuthStore } from '../stores/auth'
 
 const auth = useAuthStore()
@@ -8,6 +9,7 @@ const router = useRouter()
 
 const isDark = ref(false)
 const avatarError = ref(false)
+const resolvedAvatar = computed(() => resolveApiAssetUrl(auth.user?.avatar))
 
 watch(
   () => auth.user?.avatar,
@@ -139,8 +141,8 @@ const userInitial = computed(() => {
           >
             <div class="user-avatar-circle">
               <img
-                v-if="auth.user?.avatar && !avatarError"
-                :src="auth.user.avatar"
+                v-if="resolvedAvatar && !avatarError"
+                :src="resolvedAvatar"
                 :alt="auth.user.name"
                 class="user-avatar-img"
                 @error="avatarError = true"
